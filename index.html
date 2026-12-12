@@ -1,1 +1,523 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101110">
+<meta name="description" content="BRSH Autoaufbereitung – professionelle Fahrzeugpflege, Lackaufbereitung und Innenraumreinigung.">
+<title>BRSH — Autoaufbereitung</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+--bg:#101110;
+--panel:#1c191b;
+--panel2:#242022;
+--text:#f4f4ef;
+--muted:#aaa4a6;
+--line:#3b3033;
+--lime:#ed2638;
+--max:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+
+.eyebrow{color:var(--lime);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.section{padding:105px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.section h2{font:800 clamp(2.2rem,5vw,4.2rem)/.98 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0}
+.section-head p{max-width:390px;color:var(--muted);line-height:1.7;margin:0}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+padding:15px 21px;
+background:var(--lime);
+color:#111;
+border:1px solid var(--lime);
+font-weight:800;
+font-size:.82rem;
+letter-spacing:.06em;
+text-transform:uppercase;
+transition:.2s;
+cursor:pointer
+}
+.btn:hover{background:#ff5360;transform:translateY(-2px)}
+.btn.outline{background:transparent;color:var(--text);border-color:#76666a}
+.btn.outline:hover{border-color:var(--lime);color:var(--lime)}
+.arrow{font-size:1.2rem}
+
+header{
+height:82px;
+position:absolute;
+z-index:5;
+top:0;left:0;right:0;
+border-bottom:1px solid #ffffff20
+}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 1.65rem Manrope;letter-spacing:-.09em}
+.logo span{color:var(--lime)}
+.navlinks{display:flex;gap:30px;color:#d0d2cc;font-size:.85rem}
+.navlinks a:hover{color:var(--lime)}
+.nav-cta{padding:11px 15px;border:1px solid #ffffff60;font-size:.75rem;font-weight:700;letter-spacing:.06em}
+
+.hero{
+min-height:790px;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+padding:145px 0 90px;
+background:radial-gradient(ellipse at 75% 45%,#35191d 0,#171315 35%,#101110 72%)
+}
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#101110 0%,#101110e8 40%,#10111045 100%);
+pointer-events:none
+}
+.hero-photo{position:absolute;inset:0 0 0 35%;opacity:.62}
+.hero-photo .image-slot{height:100%;border:0;background:linear-gradient(135deg,#292326,#111)}
+.hero-content{position:relative;z-index:1;max-width:730px}
+.hero h1{font:800 clamp(3.7rem,9vw,8.2rem)/.88 Manrope,sans-serif;letter-spacing:-.085em;margin:24px 0}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-copy{max-width:475px;color:#cbc4c6;line-height:1.8;font-size:1.05rem;margin:25px 0 32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-bottom{display:flex;gap:40px;margin-top:72px;color:#c0b9bb;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.hero-bottom strong{display:block;color:white;font:700 1.3rem Manrope;margin-bottom:5px}
+
+.image-slot{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+min-height:190px;
+background:linear-gradient(145deg,#2b2325,#171416);
+border:1px dashed #687064;
+overflow:hidden;
+color:#b5aeb0;
+text-align:center
+}
+.image-slot:before{
+content:"+";
+display:block;
+font-size:2rem;
+color:var(--lime);
+margin-bottom:8px
+}
+.image-slot span{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.image-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.image-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.image-slot.has-image:before,.image-slot.has-image span{display:none}
+
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-image{min-height:510px}
+.intro-copy p{color:var(--muted);line-height:1.9}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:28px 0}
+.check{font-size:.88rem}
+.check:before{content:"↗";color:var(--lime);margin-right:9px}
+
+.services{background:#171416}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.service-card{
+background:var(--panel);
+border:1px solid var(--line);
+padding:26px;
+min-height:280px;
+display:flex;
+flex-direction:column;
+transition:.25s
+}
+.service-card:hover{border-color:var(--lime);transform:translateY(-4px)}
+.service-num{color:var(--lime);font-size:.75rem;letter-spacing:.15em}
+.service-card h3{font:700 1.45rem Manrope;margin:36px 0 10px}
+.service-card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin:0}
+.service-card a{margin-top:auto;padding-top:24px;color:var(--lime);font-size:.8rem;font-weight:700}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:1.2fr .8fr .8fr;
+grid-template-rows:245px 245px;
+gap:12px
+}
+.gallery-grid .image-slot:first-child{grid-row:span 2}
+.gallery-grid .image-slot{height:100%}
+.gallery-note{margin-top:17px;color:var(--muted);font-size:.8rem}
+
+.process{background:#171416}
+.steps{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:1px;
+background:var(--line);
+border:1px solid var(--line);
+margin-top:45px
+}
+.step{background:#171416;padding:28px 24px;min-height:200px}
+.step b{color:var(--lime);font-size:.75rem}
+.step h3{font:700 1.1rem Manrope;margin:30px 0 10px}
+.step p{color:var(--muted);font-size:.85rem;line-height:1.65;margin:0}
+
+.banner{padding:80px 0;background:var(--lime);color:#111}
+.banner-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+.banner h2{font:800 clamp(2.3rem,5vw,4.6rem)/.95 Manrope;letter-spacing:-.07em;margin:12px 0}
+.banner p{max-width:450px;line-height:1.7;color:#45252a}
+.banner .eyebrow{color:#70232d}
+.banner .btn{background:#111;color:white;border-color:#111;white-space:nowrap}
+
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.contact-info p{color:var(--muted);line-height:1.8}
+.contact-detail{padding:17px 0;border-bottom:1px solid var(--line)}
+.contact-detail small{display:block;color:var(--muted);margin-bottom:7px}
+
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.75rem;color:#d0c9cb}
+.field input,.field textarea,.field select{
+background:var(--panel);
+border:1px solid var(--line);
+padding:15px;
+color:white;
+outline:none;
+border-radius:0
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--lime)}
+.field textarea{min-height:120px;resize:vertical}
+.field select{color:#d0c9cb}
+.form-note{font-size:.75rem;color:var(--muted);line-height:1.6}
+.form-status{color:var(--lime);font-size:.85rem}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.75rem}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-links{display:flex;gap:20px}
+
+@media(max-width:800px){
+.navlinks{display:none}
+.hero{min-height:720px}
+.hero-photo{left:0;opacity:.28}
+.hero:after{background:linear-gradient(90deg,#101110d9,#10111080)}
+.intro-grid,.contact-grid{grid-template-columns:1fr;gap:35px}
+.intro-image{min-height:340px}
+.service-grid{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 180px 180px}
+.gallery-grid .image-slot:first-child{grid-row:span 2}
+.section{padding:75px 0}
+.section-head{display:block}
+.section-head p{margin-top:18px}
+.banner-inner{display:block}
+.banner .btn{margin-top:20px}
+}
+
+@media(max-width:520px){
+.wrap{width:min(var(--max),calc(100% - 32px))}
+.hero h1{font-size:3.65rem}
+.hero-bottom{gap:20px;margin-top:50px}
+.service-grid,.steps{grid-template-columns:1fr}
+.service-card{min-height:220px}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 150px 150px}
+.contact-form{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footer-inner{align-items:flex-start;flex-direction:column}
+.section h2{font-size:2.6rem}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#start">BRSH<span>.</span></a>
+<nav class="navlinks">
+<a href="#leistungen">Leistungen</a>
+<a href="#galerie">Ergebnisse</a>
+<a href="#ablauf">Ablauf</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<a class="nav-cta" href="#kontakt">TERMIN ANFRAGEN ↗</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="start">
+<div class="hero-photo">
+<label class="image-slot">
+<input type="file" accept="image/*" aria-label="Titelbild hochladen">
+<span>Titelbild hochladen</span>
+</label>
+</div>
+<div class="wrap">
+<div class="hero-content">
+<div class="eyebrow">BRSH · AUTOAUFBEREITUNG</div>
+<h1>MEHR ALS<br>NUR <em>SAUBER.</em></h1>
+<p class="hero-copy">Wir bringen den Charakter deines Fahrzeugs zurück. Mit präziser Aufbereitung, hochwertigen Pflegeprodukten und einem Auge fürs Detail.</p>
+<div class="hero-actions">
+<a class="btn" href="#kontakt">Aufbereitung anfragen <span class="arrow">↗</span></a>
+<a class="btn outline" href="#galerie">Arbeiten ansehen</a>
+</div>
+<div class="hero-bottom">
+<div><strong>01</strong>Detailverliebt</div>
+<div><strong>02</strong>Mit Anspruch</div>
+<div><strong>03</strong>BRSH Qualität</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap intro-grid">
+<label class="image-slot intro-image">
+<input type="file" accept="image/*" aria-label="Bild zur Vorstellung hochladen">
+<span>Bild / Werkstatt / Team hochladen</span>
+</label>
+<div class="intro-copy">
+<div class="eyebrow">DAS IST BRSH</div>
+<h2>DEIN AUTO.<br>UNSER <em style="color:var(--lime)">DETAIL.</em></h2>
+<p>Ein gepflegtes Fahrzeug ist mehr als ein schöner erster Eindruck. Es geht um Werterhalt, Sorgfalt und das gute Gefühl, in ein perfekt aufbereitetes Auto einzusteigen.</p>
+<p>Bei BRSH bekommt jedes Fahrzeug die Aufmerksamkeit, die es verdient – individuell abgestimmt auf Zustand, Nutzung und deinen Anspruch.</p>
+<div class="checks">
+<div class="check">Sorgfältige Arbeit</div>
+<div class="check">Individuelle Pflege</div>
+<div class="check">Klare Absprachen</div>
+<div class="check">Liebe zum Detail</div>
+</div>
+<a class="btn outline" href="#kontakt">Lerne uns kennen ↗</a>
+</div>
+</div>
+</section>
+
+<section class="section services" id="leistungen">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="eyebrow">WAS WIR TUN</div>
+<h2>PERFEKTION IN<br>JEDER <em style="color:var(--lime)">ECKE.</em></h2>
+</div>
+<p>Vom gründlichen Reset bis zum glänzenden Finish: Wähle die Pflege, die dein Fahrzeug braucht. Leistungen und Umfang stimmen wir individuell mit dir ab.</p>
+</div>
+
+<div class="service-grid">
+<article class="service-card">
+<div class="service-num">01 / EXTERIEUR</div>
+<h3>Außenaufbereitung</h3>
+<p>Gründliche Reinigung von Lack, Felgen und Details für einen rundum gepflegten Auftritt.</p>
+<a href="#kontakt">Leistung anfragen ↗</a>
+</article>
+
+<article class="service-card">
+<div class="service-num">02 / INTERIEUR</div>
+<h3>Innenraumreinigung</h3>
+<p>Frische und Sauberkeit im Innenraum – abgestimmt auf Materialien und Verschmutzungsgrad.</p>
+<a href="#kontakt">Leistung anfragen ↗</a>
+</article>
+
+<article class="service-card">
+<div class="service-num">03 / LACK</div>
+<h3>Lackaufbereitung</h3>
+<p>Mehr Glanz und ein verfeinertes Lackbild durch eine passende Aufbereitung.</p>
+<a href="#kontakt">Leistung anfragen ↗</a>
+</article>
+
+<article class="service-card">
+<div class="service-num">04 / SCHUTZ</div>
+<h3>Versiegelung</h3>
+<p>Zusätzlicher Schutz und ein gepflegtes Finish. Die passende Lösung für dein Fahrzeug.</p>
+<a href="#kontakt">Leistung anfragen ↗</a>
+</article>
+
+<article class="service-card">
+<div class="service-num">05 / CARE</div>
+<h3>Pflege & Werterhalt</h3>
+<p>Regelmäßige Pflege, damit dein Fahrzeug langfristig einen starken Eindruck macht.</p>
+<a href="#kontakt">Leistung anfragen ↗</a>
+</article>
+
+<article class="service-card">
+<div class="service-num">06 / INDIVIDUELL</div>
+<h3>Dein Wunschpaket</h3>
+<p>Du hast ein konkretes Anliegen? Wir finden gemeinsam den passenden Umfang.</p>
+<a href="#kontakt">Anfrage senden ↗</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="galerie">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="eyebrow">AUSGEWÄHLTE ARBEITEN</div>
+<h2>RESULTATE,<br>DIE <em style="color:var(--lime)">SPRECHEN.</em></h2>
+</div>
+<p>Hier ist Platz für deine stärksten Projekte. Lade deine eigenen Vorher-Nachher-Bilder und fertigen Ergebnisse direkt in die Bildfelder.</p>
+</div>
+
+<div class="gallery-grid">
+<label class="image-slot"><input type="file" accept="image/*" aria-label="Galeriebild 1 hochladen"><span>Projekt 01 · Bild hochladen</span></label>
+<label class="image-slot"><input type="file" accept="image/*" aria-label="Galeriebild 2 hochladen"><span>Projekt 02 · Bild hochladen</span></label>
+<label class="image-slot"><input type="file" accept="image/*" aria-label="Galeriebild 3 hochladen"><span>Projekt 03 · Bild hochladen</span></label>
+<label class="image-slot"><input type="file" accept="image/*" aria-label="Galeriebild 4 hochladen"><span>Projekt 04 · Bild hochladen</span></label>
+<label class="image-slot"><input type="file" accept="image/*" aria-label="Galeriebild 5 hochladen"><span>Projekt 05 · Bild hochladen</span></label>
+</div>
+<div class="gallery-note">Tipp: Für ein besonders starkes Ergebnis eignen sich Querformat-Bilder und einheitliche Bildausschnitte.</div>
+</div>
+</section>
+
+<section class="section process" id="ablauf">
+<div class="wrap">
+<div class="eyebrow">EINFACH & TRANSPARENT</div>
+<h2>VOM ERSTEN KONTAKT<br>BIS ZUM <em style="color:var(--lime)">FINISH.</em></h2>
+<div class="steps">
+<div class="step"><b>STEP 01</b><h3>Anfrage senden</h3><p>Erzähl uns kurz, um welches Fahrzeug und welche Wünsche es geht.</p></div>
+<div class="step"><b>STEP 02</b><h3>Abstimmen</h3><p>Wir besprechen den Zustand, den gewünschten Umfang und einen Termin.</p></div>
+<div class="step"><b>STEP 03</b><h3>Aufbereitung</h3><p>Wir kümmern uns mit Sorgfalt um dein Fahrzeug und die vereinbarten Arbeiten.</p></div>
+<div class="step"><b>STEP 04</b><h3>Glanz erleben</h3><p>Du holst dein Fahrzeug gepflegt und bereit für die Straße wieder ab.</p></div>
+</div>
+</div>
+</section>
+
+<section class="banner">
+<div class="wrap banner-inner">
+<div>
+<div class="eyebrow">BEREIT FÜR DEN UNTERSCHIED?</div>
+<h2>GEB DEINEM AUTO<br>DEN BRSH-LOOK.</h2>
+<p>Schick uns eine unverbindliche Anfrage. Wir melden uns, um alles Weitere persönlich abzustimmen.</p>
+</div>
+<a class="btn" href="#kontakt">Jetzt Anfrage starten ↗</a>
+</div>
+</section>
+
+<section class="section" id="kontakt">
+<div class="wrap contact-grid">
+<div class="contact-info">
+<div class="eyebrow">LASS UNS SPRECHEN</div>
+<h2>DEIN AUTO<br>IST <em style="color:var(--lime)">DRAN.</em></h2>
+<p>Du möchtest einen Termin vereinbaren oder hast Fragen zu einer Leistung? Schreib uns – wir freuen uns auf deine Anfrage.</p>
+
+<div class="contact-detail">
+<small>INSTAGRAM</small>
+<a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">@autoaufbereitung.brsh ↗</a>
+</div>
+<div class="contact-detail">
+<small>STANDORT</small>
+<span>Standort hier ergänzen</span>
+</div>
+<div class="contact-detail">
+<small>TELEFON / WHATSAPP</small>
+<span>Telefonnummer hier ergänzen</span>
+</div>
+</div>
+
+<form class="contact-form" id="contactForm">
+<div class="field">
+<label for="name">DEIN NAME *</label>
+<input id="name" name="name" placeholder="Vor- und Nachname" required>
+</div>
+<div class="field">
+<label for="phone">TELEFON / WHATSAPP</label>
+<input id="phone" name="phone" placeholder="Deine Nummer">
+</div>
+<div class="field">
+<label for="email">E-MAIL *</label>
+<input id="email" name="email" type="email" placeholder="name@beispiel.de" required>
+</div>
+<div class="field">
+<label for="vehicle">FAHRZEUG</label>
+<input id="vehicle" name="vehicle" placeholder="z. B. BMW 3er">
+</div>
+<div class="field full">
+<label for="service">WELCHE LEISTUNG?</label>
+<select id="service" name="service">
+<option>Bitte auswählen</option>
+<option>Außenaufbereitung</option>
+<option>Innenraumreinigung</option>
+<option>Lackaufbereitung</option>
+<option>Versiegelung</option>
+<option>Pflege & Werterhalt</option>
+<option>Individuelle Anfrage</option>
+</select>
+</div>
+<div class="field full">
+<label for="message">DEINE NACHRICHT</label>
+<textarea id="message" name="message" placeholder="Erzähl uns kurz, was du dir vorstellst …"></textarea>
+</div>
+<div class="field full">
+<button class="btn" type="submit">Anfrage vorbereiten ↗</button>
+<div class="form-note">Hinweis: Dieses Formular öffnet aktuell dein E-Mail-Programm. Trage dafür unten im Code die richtige BRSH-E-Mail-Adresse ein. Vor dem Livegang bitte Datenschutzhinweise und Impressum ergänzen.</div>
+<div class="form-status" id="formStatus" aria-live="polite"></div>
+</div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+<a class="logo" href="#start">BRSH<span>.</span></a>
+<div>© <span id="year"></span> BRSH Autoaufbereitung</div>
+<div class="footer-links">
+<a href="#" onclick="alert('Hier Impressum-Link eintragen.');return false">Impressum</a>
+<a href="#" onclick="alert('Hier Datenschutzerklärung-Link eintragen.');return false">Datenschutz</a>
+<a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">Instagram ↗</a>
+</div>
+</div>
+</footer>
+
+<script>
+// Bildfelder: Bild auswählen und sofort als Vorschau anzeigen.
+document.querySelectorAll('.image-slot input[type="file"]').forEach(input=>{
+ input.addEventListener('change',()=>{
+  const file=input.files && input.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+   let img=input.parentElement.querySelector('img');
+   if(!img){
+    img=document.createElement('img');
+    input.parentElement.appendChild(img);
+   }
+   img.src=reader.result;
+   input.parentElement.classList.add('has-image');
+  };
+  reader.readAsDataURL(file);
+ });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const to='DEINE-EMAIL@BEISPIEL.DE'; // HIER BRSH-E-MAIL-ADRESSE EINTRAGEN
+ const subject=encodeURIComponent('Anfrage Autoaufbereitung – '+(f.get('name')||''));
+ const body=encodeURIComponent(
+  'Name: '+f.get('name')+
+  '\nTelefon: '+f.get('phone')+
+  '\nE-Mail: '+f.get('email')+
+  '\nFahrzeug: '+f.get('vehicle')+
+  '\nLeistung: '+f.get('service')+
+  '\n\nNachricht:\n'+f.get('message')
+ );
+
+ if(to==='DEINE-EMAIL@BEISPIEL.DE'){
+  document.getElementById('formStatus').textContent='Bitte zuerst im HTML-Code die BRSH-E-Mail-Adresse eintragen (Suche nach DEINE-EMAIL@BEISPIEL.DE).';
+  return;
+ }
+
+ window.location.href='mailto:'+to+'?subject='+subject+'&body='+body;
+});
+</script>
+</body>
+</html>
