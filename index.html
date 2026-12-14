@@ -144,10 +144,22 @@
     .logo {
       font: 800 1.65rem Manrope;
       letter-spacing: -.09em;
+      display: flex;
+      align-items: center;
     }
 
     .logo span {
       color: var(--lime);
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    footer .logo img {
+      height: 40px;
     }
 
     .navlinks {
@@ -197,11 +209,7 @@
     .hero-photo .image-slot {
       height: 100%;
       border: 0;
-      background: transparent;
-    }
-
-    .hero-photo .image-slot img {
-      object-fit: contain;
+      background: linear-gradient(135deg, #242824, #111);
     }
 
     .hero-content {
@@ -624,7 +632,9 @@
   <!-- Navigation -->
   <header>
     <div class="wrap nav">
-      <a class="logo" href="#start">BRSH<span>.</span></a>
+      <a class="logo" href="#start">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="Logo">
+      </a>
       <nav class="navlinks">
         <a href="#leistungen">Leistungen</a>
         <a href="#galerie">Ergebnisse</a>
@@ -639,9 +649,10 @@
     <!-- Hero Bereich -->
     <section class="hero" id="start">
       <div class="hero-photo">
-        <div class="image-slot has-image">
-          <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Autoaufbereitung Titelbild">
-        </div>
+        <label class="image-slot">
+          <input type="file" accept="image/*" aria-label="Titelbild hochladen">
+          <span>Titelbild hochladen</span>
+        </label>
       </div>
       <div class="wrap">
         <div class="hero-content">
@@ -880,7 +891,9 @@
   <!-- Footer -->
   <footer>
     <div class="wrap footer-inner">
-      <a class="logo" href="#start">BRSH<span>.</span></a>
+      <a class="logo" href="#start">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="Logo">
+      </a>
       <div>© <span id="year"></span> BRSH Autoaufbereitung</div>
       <div class="footer-links">
         <a href="#" id="link-impressum">Impressum</a>
