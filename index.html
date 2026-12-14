@@ -209,7 +209,11 @@
     .hero-photo .image-slot {
       height: 100%;
       border: 0;
-      background: linear-gradient(135deg, #242824, #111);
+      background: transparent;
+    }
+
+    .hero-photo .image-slot img {
+      object-fit: contain;
     }
 
     .hero-content {
@@ -649,10 +653,9 @@
     <!-- Hero Bereich -->
     <section class="hero" id="start">
       <div class="hero-photo">
-        <label class="image-slot">
-          <input type="file" accept="image/*" aria-label="Titelbild hochladen">
-          <span>Titelbild hochladen</span>
-        </label>
+        <div class="image-slot has-image">
+          <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Autoaufbereitung Titelbild">
+        </div>
       </div>
       <div class="wrap">
         <div class="hero-content">
