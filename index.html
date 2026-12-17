@@ -900,7 +900,7 @@
       <div>© <span id="year"></span> BRSH Autoaufbereitung</div>
       <div class="footer-links">
         <a href="#" id="link-impressum">Impressum</a>
-        <a href="#" id="link-datenschutz">Datenschutz</a>
+        <a href="datenschutz.html">Datenschutz</a>
         <a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
     </div>
@@ -929,16 +929,10 @@
     // Aktuelles Jahr im Footer setzen
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Hinweis bei Impressum / Datenschutz im Statusfeld
+    // Hinweis bei Impressum im Statusfeld
     document.getElementById('link-impressum').addEventListener('click', e => {
       e.preventDefault();
       document.getElementById('formStatus').textContent = 'Hier Impressum-Link oder eigene Impressum-Seite verknüpfen.';
-      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.getElementById('link-datenschutz').addEventListener('click', e => {
-      e.preventDefault();
-      document.getElementById('formStatus').textContent = 'Hier Datenschutzerklärung-Link verknüpfen.';
       document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
     });
 
