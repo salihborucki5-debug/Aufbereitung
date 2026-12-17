@@ -1,134 +1,381 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Datenschutzerklärung</title>
-    <!-- Falls ihr eine eigene CSS-Datei habt (z. B. style.css), hier den richtigen Namen eintragen: -->
-    <link rel="stylesheet" href="style.css">
-    
-    <style>
-        /* Grundlayout, falls deine style.css das nicht schon regelt */
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #222;
-            background-color: #f8f9fa;
-            margin: 0;
-            padding: 40px 20px;
-        }
-        .datenschutz-container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-        .datenschutz-container h1 {
-            margin-top: 0;
-            font-size: 2rem;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-        .datenschutz-container h2 {
-            margin-top: 30px;
-            font-size: 1.4rem;
-        }
-        .datenschutz-container h3 {
-            margin-top: 20px;
-            font-size: 1.1rem;
-        }
-        .datenschutz-container ul {
-            padding-left: 20px;
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #0056b3;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .stand {
-            margin-top: 40px;
-            font-size: 0.9rem;
-            color: #666;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Datenschutzerklärung der BRSH Autoaufbereitung.">
+  <title>Datenschutzerklärung — BRSH Autoaufbereitung</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #101110;
+      --panel: #181a18;
+      --panel2: #202320;
+      --text: #f4f4ef;
+      --muted: #a5aaa3;
+      --line: #343934;
+      --lime: #c8f169;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 44px));
+      margin: auto;
+    }
+
+    /* Header & Navigation (Exakt wie index.html) */
+    header {
+      height: 82px;
+      border-bottom: 1px solid #ffffff20;
+      background: var(--bg);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font: 800 1.65rem Manrope;
+      letter-spacing: -.09em;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    footer .logo img {
+      height: 40px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 30px;
+      color: #d0d2cc;
+      font-size: .85rem;
+    }
+
+    .navlinks a:hover {
+      color: var(--lime);
+    }
+
+    .nav-cta {
+      padding: 11px 15px;
+      border: 1px solid #ffffff60;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      transition: .2s;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Seiten-Kopf */
+    .legal-hero {
+      padding: 80px 0 40px;
+      background: radial-gradient(ellipse at 80% 20%, #242921 0, #101110 60%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .legal-hero h1 {
+      font: 800 clamp(2.5rem, 6vw, 4.8rem)/.95 Manrope, sans-serif;
+      letter-spacing: -.07em;
+      margin: 16px 0 20px;
+    }
+
+    .legal-hero h1 em {
+      font-style: normal;
+      color: var(--lime);
+    }
+
+    .legal-hero p {
+      max-width: 560px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Inhalt im BRSH-Kartenstil */
+    .legal-content {
+      padding: 60px 0 100px;
+    }
+
+    .legal-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 36px;
+      margin-bottom: 20px;
+    }
+
+    .card-num {
+      color: var(--lime);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .legal-card h2 {
+      font: 700 1.6rem Manrope, sans-serif;
+      letter-spacing: -.03em;
+      margin: 12px 0 18px;
+      color: var(--text);
+    }
+
+    .legal-card h3 {
+      font: 700 1.05rem Manrope, sans-serif;
+      margin: 24px 0 8px;
+      color: var(--lime);
+    }
+
+    .legal-card p,
+    .legal-card li {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .legal-card strong {
+      color: var(--text);
+    }
+
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+
+    .stand-note {
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 30px;
+      letter-spacing: .04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 21px;
+      background: var(--lime);
+      color: #111;
+      border: 1px solid var(--lime);
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: .2s;
+      margin-top: 24px;
+    }
+
+    .btn:hover {
+      background: #d9ff8c;
+      transform: translateY(-2px);
+    }
+
+    /* Footer (Exakt wie index.html) */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    @media (max-width: 800px) {
+      .navlinks { display: none; }
+      .legal-card { padding: 26px 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
 
-    <main class="datenschutz-container">
-        <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+  <!-- Navigation -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Logo">
+      </a>
+      <nav class="navlinks">
+        <a href="index.html#leistungen">Leistungen</a>
+        <a href="index.html#galerie">Ergebnisse</a>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav-cta" href="index.html#kontakt">ZURÜCK ZUR SEITE ↗</a>
+    </div>
+  </header>
 
-        <h1>Datenschutzerklärung</h1>
+  <main>
+    <!-- Kopfbereich -->
+    <section class="legal-hero">
+      <div class="wrap">
+        <div class="eyebrow">RECHTLICHES · BRSH</div>
+        <h1>DATENSCHUTZ<em>ERKLÄRUNG.</em></h1>
+        <p>Informationen über die Verarbeitung Ihrer personenbezogenen Daten beim Besuch unserer Website und bei der Kontaktaufnahme per E-Mail oder Telefon.</p>
+      </div>
+    </section>
 
-        <h2>1. Datenschutz auf einen Blick</h2>
-        <h3>Allgemeine Hinweise</h3>
-        <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+    <!-- Karten-Inhalt -->
+    <section class="legal-content">
+      <div class="wrap">
 
-        <h3>Datenerfassung auf dieser Website</h3>
-        <p><strong>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</strong><br>
-        Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt „Hinweis zur verantwortlichen Stelle“ in dieser Datenschutzerklärung entnehmen.</p>
+        <article class="legal-card">
+          <div class="card-num">01 / ÜBERBLICK</div>
+          <h2>Datenschutz auf einen Blick</h2>
+          <h3>Allgemeine Hinweise</h3>
+          <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
 
-        <p><strong>Wie erfassen wir Ihre Daten?</strong><br>
-        Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen (z. B. durch eine Anfrage per E-Mail oder Telefon). Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme erfasst (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs).</p>
+          <h3>Datenerfassung auf dieser Website</h3>
+          <p><strong>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</strong><br>
+          Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt „Hinweis zur verantwortlichen Stelle“ entnehmen.</p>
 
-        <p><strong>Wofür nutzen wir Ihre Daten?</strong><br>
-        Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Daten, die Sie uns per E-Mail oder Telefon übermitteln, nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage und zur eventuellen Terminvereinbarung oder Auftragsabwicklung.</p>
+          <p><strong>Wie erfassen wir Ihre Daten?</strong><br>
+          Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen (z. B. durch eine Anfrage per E-Mail oder Telefon). Andere Daten werden automatisch beim Besuch der Website durch unsere IT-Systeme erfasst (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs).</p>
 
-        <h2>2. Hosting</h2>
-        <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter:</p>
-        <p>
+          <p><strong>Wofür nutzen wir Ihre Daten?</strong><br>
+          Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Daten, die Sie uns per E-Mail oder Telefon übermitteln, nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage und zur eventuellen Terminvereinbarung oder Auftragsabwicklung.</p>
+        </article>
+
+        <article class="legal-card">
+          <div class="card-num">02 / TECHNIK</div>
+          <h2>Hosting</h2>
+          <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter:</p>
+          <p>
             <strong>[Name des Hosters, z. B. IONOS / Strato / All-Inkl]</strong><br>
             [Anschrift des Hosters]
-        </p>
-        <p>Die Verwendung des Hosters erfolgt im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots durch einen professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).</p>
+          </p>
+          <p>Die Verwendung des Hosters erfolgt im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots durch einen professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        </article>
 
-        <h2>3. Allgemeine Hinweise und Pflichtinformationen</h2>
-        <h3>Datenschutz</h3>
-        <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+        <article class="legal-card">
+          <div class="card-num">03 / PFLICHTINFOS</div>
+          <h2>Allgemeine Hinweise und Pflichtinformationen</h2>
+          <h3>Datenschutz</h3>
+          <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
 
-        <h3>Hinweis zur verantwortlichen Stelle</h3>
-        <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>
-        <p>
-            <strong>[Name des Unternehmens / Vor- und Nachname]</strong><br>
+          <h3>Hinweis zur verantwortlichen Stelle</h3>
+          <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>
+          <p>
+            <strong>BRSH Autoaufbereitung / [Vor- und Nachname]</strong><br>
             [Straße und Hausnummer]<br>
             [PLZ und Ort]
-        </p>
-        <p>
+          </p>
+          <p>
             Telefon: [Telefonnummer]<br>
             E-Mail: [E-Mail-Adresse]
-        </p>
+          </p>
 
-        <h3>Speicherdauer</h3>
-        <p>Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung Ihrer personenbezogenen Daten haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen).</p>
+          <h3>Speicherdauer</h3>
+          <p>Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen).</p>
 
-        <h3>Ihre Rechte (Auskunft, Löschung, Berichtigung, Beschwerde)</h3>
-        <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung oder Löschung dieser Daten. Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.</p>
+          <h3>Ihre Rechte</h3>
+          <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung oder Löschung dieser Daten. Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.</p>
+        </article>
 
-        <h2>4. Datenerfassung auf dieser Website</h2>
-        <h3>Server-Log-Dateien</h3>
-        <p>Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p>
-        <ul>
+        <article class="legal-card">
+          <div class="card-num">04 / DATENERFASSUNG</div>
+          <h2>Datenerfassung auf dieser Website</h2>
+          <h3>Server-Log-Dateien</h3>
+          <p>Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p>
+          <ul>
             <li>Browsertyp und Browserversion</li>
             <li>verwendetes Betriebssystem</li>
             <li>Referrer URL</li>
             <li>Hostname des zugreifenden Rechners</li>
             <li>Uhrzeit der Serveranfrage</li>
             <li>IP-Adresse</li>
-        </ul>
-        <p>Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.</p>
+          </ul>
+          <p>Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.</p>
 
-        <h3>Anfrage per E-Mail oder Telefon</h3>
-        <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage inklusive aller daraus hervorgehenden personenbezogenen Daten (Name, Anfrage, ggf. Fahrzeugdaten/Bilder) zum Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
-        <p>Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+          <h3>Anfrage per E-Mail oder Telefon</h3>
+          <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage inklusive aller daraus hervorgehenden personenbezogenen Daten (Name, Anfrage, ggf. Fahrzeugdaten/Bilder) zum Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+          <p>Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        </article>
 
-        <p class="stand">Stand: Dezember 2026</p>
-    </main>
+        <div class="stand-note">Stand: Dezember 2026</div>
+        <a class="btn" href="index.html">← Zurück zur Startseite</a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Logo">
+      </a>
+      <div>© 2026 BRSH Autoaufbereitung</div>
+      <div class="footer-links">
+        <a href="index.html#kontakt">Kontakt</a>
+        <a href="datenschutz.html" style="color: var(--lime);">Datenschutz</a>
+        <a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
