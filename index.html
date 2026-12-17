@@ -598,12 +598,26 @@
       gap: 20px;
     }
 
-    /* Responsive Design */
+    /* Responsive Design (Tablet & Handy) */
     @media (max-width: 800px) {
       .navlinks { display: none; }
       .hero { min-height: 720px; }
-      .hero-photo { left: 0; opacity: .28; }
-      .hero:after { background: linear-gradient(90deg, #101110d9, #10111080); }
+      .hero-photo {
+        left: 0;
+        right: 0;
+        opacity: .48;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-photo .image-slot img {
+        object-fit: contain;
+        object-position: center;
+        transform: scale(1.08);
+      }
+      .hero:after {
+        background: linear-gradient(180deg, #10111099 0%, #101110b8 55%, #101110 100%);
+      }
       .intro-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
       .intro-image { min-height: 340px; }
       .service-grid { grid-template-columns: 1fr 1fr; }
