@@ -913,7 +913,7 @@
       </a>
       <div>© <span id="year"></span> BRSH Autoaufbereitung</div>
       <div class="footer-links">
-        <a href="#" id="Impressum.html">Impressum</a>
+        <a href="Impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
@@ -942,13 +942,6 @@
 
     // Aktuelles Jahr im Footer setzen
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Hinweis bei Impressum im Statusfeld
-    document.getElementById('link-impressum').addEventListener('click', e => {
-      e.preventDefault();
-      document.getElementById('formStatus').textContent = 'Hier Impressum-Link oder eigene Impressum-Seite verknüpfen.';
-      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
-    });
 
     // Kontaktformular per E-Mail-Client öffnen
     document.getElementById('contactForm').addEventListener('submit', e => {
