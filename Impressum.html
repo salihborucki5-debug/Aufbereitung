@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Impressum der BRSH Autoaufbereitung.">
+  <title>Impressum — BRSH Autoaufbereitung</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #101110;
+      --panel: #181a18;
+      --panel2: #202320;
+      --text: #f4f4ef;
+      --muted: #a5aaa3;
+      --line: #343934;
+      --lime: #c8f169;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 44px));
+      margin: auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      height: 82px;
+      border-bottom: 1px solid #ffffff20;
+      background: var(--bg);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font: 800 1.65rem Manrope;
+      letter-spacing: -.09em;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    footer .logo img {
+      height: 40px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 30px;
+      color: #d0d2cc;
+      font-size: .85rem;
+    }
+
+    .navlinks a:hover {
+      color: var(--lime);
+    }
+
+    .nav-cta {
+      padding: 11px 15px;
+      border: 1px solid #ffffff60;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      transition: .2s;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Seiten-Kopf */
+    .legal-hero {
+      padding: 80px 0 40px;
+      background: radial-gradient(ellipse at 80% 20%, #242921 0, #101110 60%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .legal-hero h1 {
+      font: 800 clamp(2.5rem, 6vw, 4.8rem)/.95 Manrope, sans-serif;
+      letter-spacing: -.07em;
+      margin: 16px 0 20px;
+    }
+
+    .legal-hero h1 em {
+      font-style: normal;
+      color: var(--lime);
+    }
+
+    .legal-hero p {
+      max-width: 560px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Inhalt im BRSH-Kartenstil */
+    .legal-content {
+      padding: 60px 0 100px;
+    }
+
+    .legal-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 36px;
+      margin-bottom: 20px;
+    }
+
+    .card-num {
+      color: var(--lime);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .legal-card h2 {
+      font: 700 1.6rem Manrope, sans-serif;
+      letter-spacing: -.03em;
+      margin: 12px 0 18px;
+      color: var(--text);
+    }
+
+    .legal-card h3 {
+      font: 700 1.05rem Manrope, sans-serif;
+      margin: 24px 0 8px;
+      color: var(--lime);
+    }
+
+    .legal-card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .legal-card strong {
+      color: var(--text);
+    }
+
+    .stand-note {
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 30px;
+      letter-spacing: .04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 21px;
+      background: var(--lime);
+      color: #111;
+      border: 1px solid var(--lime);
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: .2s;
+      margin-top: 24px;
+    }
+
+    .btn:hover {
+      background: #d9ff8c;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    @media (max-width: 800px) {
+      .navlinks { display: none; }
+      .legal-card { padding: 26px 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Logo">
+      </a>
+      <nav class="navlinks">
+        <a href="index.html#leistungen">Leistungen</a>
+        <a href="index.html#galerie">Ergebnisse</a>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav-cta" href="index.html#kontakt">ZURÜCK ZUR SEITE ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Kopfbereich -->
+    <section class="legal-hero">
+      <div class="wrap">
+        <div class="eyebrow">RECHTLICHES · BRSH</div>
+        <h1>IMPRESS<em>UM.</em></h1>
+        <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz) und rechtliche Pflichtinformationen der BRSH Autoaufbereitung.</p>
+      </div>
+    </section>
+
+    <!-- Karten-Inhalt -->
+    <section class="legal-content">
+      <div class="wrap">
+
+        <article class="legal-card">
+          <div class="card-num">01 / ANGABEN</div>
+          <h2>Angaben gemäß § 5 DDG</h2>
+          <p>
+            <strong>BRSH Autoaufbereitung</strong><br>
+            [Vor- und Nachname des Inhabers / Rechtsform z. B. Einzelunternehmen]<br>
+            [Straße und Hausnummer]<br>
+            [PLZ und Ort]
+          </p>
+        </article>
+
+        <article class="legal-card">
+          <div class="card-num">02 / KONTAKT</div>
+          <h2>Kontakt</h2>
+          <p>
+            Telefon: [Telefonnummer]<br>
+            E-Mail: [E-Mail-Adresse]
+          </p>
+        </article>
+
+        <article class="legal-card">
+          <div class="card-num">03 / STEUER &amp; REGISTER</div>
+          <h2>Umsatzsteuer-ID &amp; Registereintrag</h2>
+          <h3>Umsatzsteuer-Identifikationsnummer</h3>
+          <p>
+            Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+            [USt-IdNr. hier eintragen – oder diesen Absatz löschen, falls Kleinunternehmer]
+          </p>
+          <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+          <p>
+            [Vor- und Nachname]<br>
+            [Straße und Hausnummer]<br>
+            [PLZ und Ort]
+          </p>
+        </article>
+
+        <article class="legal-card">
+          <div class="card-num">04 / STREITSCHLICHTUNG</div>
+          <h2>Verbraucherstreitbeilegung</h2>
+          <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        </article>
+
+        <div class="stand-note">Stand: Dezember 2026</div>
+        <a class="btn" href="index.html">← Zurück zur Startseite</a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html">
+        <img src="Gemini_Generated_Image_gbn3umgbn3umgbn3.png" alt="BRSH Logo">
+      </a>
+      <div>© 2026 BRSH Autoaufbereitung</div>
+      <div class="footer-links">
+        <a href="impressum.html" style="color: var(--lime);">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="https://www.instagram.com/autoaufbereitung.brsh/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
